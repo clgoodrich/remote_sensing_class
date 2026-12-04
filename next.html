@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Next Steps | Finding Orphaned Oil and Gas Wells with Airborne Lidar</title><meta name="description" content="Predicting orphaned well sites beneath forest canopy in western Pennsylvania, from bare-earth lidar and machine learning"><style>
+:root{--ink:#16202b;--mute:#5b6672;--line:#dfe3e8;--bg:#f6f7f9;--acc:#1F5FA8;--acc2:#D97706;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--acc)}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top .in{max-width:76rem;margin:0 auto;padding:.55rem 1.25rem;display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap}
+.brand{font-weight:700;font-size:1rem;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand span{color:var(--acc)}
+nav.tabs{display:flex;gap:.15rem;flex-wrap:wrap;margin-left:auto}
+nav.tabs a{padding:.42rem .7rem;border-radius:7px;text-decoration:none;color:var(--mute);font-size:.92rem;font-weight:500}
+nav.tabs a:hover{background:var(--bg);color:var(--ink)}
+nav.tabs a.on{background:var(--acc);color:#fff}
+.menu{display:none;margin-left:auto;background:none;border:1px solid var(--line);border-radius:7px;padding:.35rem .7rem;font-size:.95rem}
+@media(max-width:980px){.menu{display:block} nav.tabs{display:none;width:100%} nav.tabs.open{display:flex}}
+.hero{position:relative;color:#fff;background:#0f1a26}
+.hero img{width:100%;height:min(62vh,560px);object-fit:cover;display:block;opacity:.72}
+.hero .txt{position:absolute;inset:auto 0 0 0;padding:2.5rem 1.25rem 2.2rem;background:linear-gradient(transparent,rgba(8,14,22,.88))}
+.hero .txt>div{max-width:76rem;margin:0 auto}
+.hero h1{font-size:clamp(1.8rem,3.6vw,3rem);line-height:1.15;margin:0 0 .6rem;max-width:52rem}
+.hero p{margin:0;max-width:50rem;font-size:1.08rem;color:#dfe7f0}
+.hero .by{margin-top:.9rem;font-size:.92rem;color:#b9c6d4}
+.hero .hc{font-size:.8rem;color:#9fb0c2;margin-top:.5rem}
+.phead{background:#fff;border-bottom:1px solid var(--line)}
+.phead>div{max-width:76rem;margin:0 auto;padding:2.6rem 1.25rem 2rem}
+.phead .k{color:var(--acc);font-weight:600;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
+.phead h1{margin:.2rem 0 .5rem;font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.2}
+.phead p{margin:0;color:var(--mute);max-width:52rem;font-size:1.08rem}
+main{max-width:76rem;margin:0 auto;padding:1rem 1.25rem 3rem}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:2rem 2.2rem;margin:1.6rem 0;scroll-margin-top:5rem}
+@media(max-width:700px){section{padding:1.3rem 1.1rem}}
+h2{margin:0 0 1rem;font-size:1.5rem;line-height:1.25}
+h2::before{content:"";display:block;width:2.4rem;height:4px;border-radius:2px;background:var(--acc);margin-bottom:.7rem}
+p.lead{color:var(--mute);margin-top:-.4rem}
+section>p,section>ul,.side>div>p,.side>div>ul{max-width:46rem}
+li{margin:.35rem 0}
+figure{margin:1.4rem 0;text-align:center}
+figure img{max-width:100%;height:auto;border-radius:8px;cursor:zoom-in;max-height:75vh}
+figure.mid img{max-width:min(100%,52rem)}
+figure.wide img{width:100%;max-width:64rem;max-height:none}
+figcaption,.cap{font-size:.88rem;color:var(--mute);text-align:left;margin:.55rem auto 0;max-width:52rem}
+.side{display:grid;grid-template-columns:5fr 6fr;gap:2.2rem;align-items:center}
+.side figure{margin:0}
+@media(max-width:900px){.side{grid-template-columns:1fr}}
+.pair .row{display:grid;gap:.9rem;align-items:center}
+.pair .row.n2{grid-template-columns:1fr 1fr}
+.pair .row img{width:100%;max-height:70vh;object-fit:contain;border-radius:8px;cursor:zoom-in}
+@media(max-width:800px){.pair .row.n2{grid-template-columns:1fr}}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.tri figure{margin:.5rem 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+@media(max-width:900px){.tri,.two{grid-template-columns:1fr}}
+.gal{display:grid;gap:1.1rem;margin:1.2rem 0}
+.gal.c3{grid-template-columns:repeat(3,1fr)} .gal.c2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:900px){.gal.c3,.gal.c2{grid-template-columns:1fr 1fr}} @media(max-width:560px){.gal.c3,.gal.c2{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:1/1;object-fit:cover;cursor:zoom-in;background:#eef0f3}
+.card .cb{padding:.8rem 1rem 1rem}
+.card h4{margin:0 0 .2rem;font-size:1.02rem}
+.card p{margin:.2rem 0;font-size:.9rem;color:var(--mute)}
+.card p.q{color:var(--acc);font-weight:600;font-style:italic}
+.simple{border-left:4px solid var(--acc2);background:#fdf6ec;border-radius:0 10px 10px 0;padding:.9rem 1.2rem;margin:1.3rem 0;max-width:52rem}
+.simple span{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#9a5300}
+.simple p{margin:.25rem 0 0}
+.note{border:1px solid #c9d8ea;background:#f1f6fc;border-radius:10px;padding:.8rem 1.1rem;margin:1.2rem 0;font-size:.95rem;max-width:52rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1rem;margin:1.2rem 0}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:1.1rem 1.2rem}
+.stat .num{font-size:2.3rem;font-weight:700;color:var(--acc);line-height:1.1}
+.stat .lab{font-size:.9rem;color:var(--mute);margin-top:.35rem}
+.small{font-size:.88rem;color:var(--mute)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:1rem}
+.tile{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:var(--ink);background:#fff;transition:transform .15s,box-shadow .15s}
+.tile:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(20,40,70,.12)}
+.tile img{width:100%;height:9.5rem;object-fit:cover}
+.tile b{padding:.75rem 1rem 0} .tile span{padding:.2rem 1rem 1rem;font-size:.9rem;color:var(--mute)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:1.2rem 0 .3rem;font-size:.94rem}
+th{text-align:left;background:var(--bg);border-bottom:2px solid var(--ink);padding:.55rem .7rem;font-weight:600}
+td{padding:.5rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr.band td{background:#eef3f9;font-weight:600;color:var(--acc)}
+.tcap{font-size:.88rem;color:var(--mute);margin:.3rem 0 1rem;max-width:52rem}
+details{border:1px solid var(--line);border-radius:10px;margin:1.2rem 0;background:#fbfcfd}
+summary{cursor:pointer;padding:.8rem 1.1rem;font-weight:600;color:var(--acc)}
+.dbody{padding:0 1.2rem 1rem}
+ol.steps li,ol.concl li{margin:.6rem 0;max-width:50rem}
+ol.refs li{margin:.5rem 0;font-size:.93rem;max-width:56rem}
+.cmpw{margin:1.2rem auto 0;max-width:46rem}
+.cmp{position:relative;overflow:hidden;border-radius:8px}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .bar{position:absolute;top:0;bottom:0;width:3px;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.5);left:50%}
+.cmprange{width:100%;margin:.6rem 0 0;accent-color:var(--acc)}
+.pn{display:flex;justify-content:space-between;gap:1rem;margin:2rem 0 0}
+.pn a{flex:1;border:1px solid var(--line);background:#fff;border-radius:12px;padding:1rem 1.2rem;text-decoration:none;color:var(--ink)}
+.pn a:hover{border-color:var(--acc)} .pn small{display:block;color:var(--mute)} .pn .nx{text-align:right}
+footer{border-top:1px solid var(--line);background:#fff}
+footer div{max-width:76rem;margin:0 auto;padding:1.5rem 1.25rem;font-size:.88rem;color:var(--mute)}
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog::backdrop{background:rgba(8,12,18,.88)}
+dialog img{max-width:96vw;max-height:94vh;display:block;border-radius:6px;cursor:zoom-out}
+</style></head><body><header class="top"><div class="in"><a class="brand" href="index.html">Orphaned Wells <span>&middot;</span> Lidar</a><button class="menu" aria-label="Menu">Menu</button><nav class="tabs"><a href="index.html" class="">Home</a><a href="problem.html" class="">Problem</a><a href="data.html" class="">Data</a><a href="terrain.html" class="">Terrain</a><a href="labels.html" class="">Labels</a><a href="model.html" class="">Model</a><a href="results.html" class="">Results</a><a href="beyond.html" class="">Beyond Lidar</a><a href="scaling.html" class="">Scaling Up</a><a href="next.html" class="on">Next Steps</a><a href="references.html" class="">References</a></nav></div></header><div class="phead"><div><div class="k">09 &middot; Next Steps</div><h1>Next Steps</h1><p>What the results do not say, what we tried that failed, and what would move the work forward.</p></div></div><main><section id="what-this-does-not-say"><h2>What this does not say</h2><ul><li>Nothing here is a confirmed well. No field visit, no records check. Every detection is a candidate.</li><li>One annotator drew everything, so the ground truth carries one person's judgment, and every matched figure is measured against it.</li><li>Matched may be underestimated in both test areas: some unlabelled flags could be real features.</li><li>Two areas in one county, from one survey, is not evidence of regional generalisation.</li></ul></section><section id="what-did-not-work"><h2>What did not work</h2><div class="tw"><table><thead><tr><th>What we tried</th><th>What happened</th><th>What we took from it</th></tr></thead><tbody><tr><td>Training on DEP well coordinates</td><td>Records sit 50 to 200 m off the pits, or on nothing</td><td>Draw labels by hand on the lidar</td></tr><tr><td>Template matching and an ensemble classifier</td><td>A first pass: candidate points scored on hand-built shape features</td><td>Replaced by U-Net segmentation, which learns shape from the labels and returns outlines</td></tr><tr><td>Instance segmentation (Mask R-CNN)</td><td>Best validation loss at epoch 1, then climbed: 45.9 million parameters overfit on the training block's labels</td><td>Kept the semantic U-Net</td></tr><tr><td>A bigger network for pits</td><td>0.559 to 0.561 IoU with three times the parameters</td><td>Pits are limited by data and labels</td></tr><tr><td>Local gridding to remove corn rows</td><td>Smoother heights, rougher shape; starbursts on every tree</td><td>Kept the triangulated surface at 1 m</td></tr><tr><td>Road training on more blocks</td><td>The model became under-confident and missed more road</td><td>Fixed recall by re-weighting the road class instead</td></tr><tr><td>NISAR as a steel detector</td><td>The bright spots were sunlit hillsides</td><td>Report only averaged pit and pad signals</td></tr></tbody></table></div><p class="tcap"><b>Table 1.</b> Approaches we tried and set aside.</p></section><section id="what-would-move-it-next"><h2>What would move it next</h2><ol class="steps"><li><b>Field-check a sample of candidates.</b> Turns recall against hand labels into a real rate.</li><li><b>A second annotator on a subset.</b> Measures the single-annotator bias, which nothing else can.</li><li><b>Finish annotating the 613590 block</b>, so precision can be measured there.</li><li><b>A tile from a different survey.</b> The real generalisation test; the 46-county layers make this possible.</li><li><b>Cut the pad model's flagged area.</b> Recall is fine; the 10% of ground it asks someone to check is not.</li><li><b>Feed the model more than shape.</b> Canopy height and return intensity are built and reach no model yet.</li><li><b>Train in the look-alikes.</b> Ponds, cellars and quarry scrapes as a negative class, rather than filtered out afterwards.</li><li><b>Put the discarded wide-angle ground back</b> and measure what it does to detection.</li><li><b>Tie detections to methane.</b> Rank candidates by measured emissions or ground motion.</li></ol></section><section id="conclusions"><h2>Conclusions</h2><ol class="concl"><li>In cross-validation on the training block, the models found 93% of hand-drawn pits while flagging 0.13% of the ground, 91% of pads and 98% of road segments.</li><li>On Tile 616591, which no model saw in training, they found 98% of pits and 88% of pads.</li><li>Lidar terrain layers and U-Nets can identify likely well-site features beneath forest canopy. Pits needed the smallest search area.</li><li>These are candidates, not confirmed wells. The results rest on one lidar survey and one annotator, with no field check.</li><li>Terrain layers for 46 more oil and gas counties are built, ready for the next test.</li></ol></section><div class="pn"><a href="scaling.html"><small>&larr; Previous</small>Scaling Up</a><a class="nx" href="references.html"><small>Next &rarr;</small>References</a></div></main><footer><div>Features shown are candidates, not confirmed wells. Lidar: USGS 3DEP. Well records: Pennsylvania DEP. The original class talk is at <a href="talk/">talk/</a>.</div></footer><script>
+(function(){
+  var m=document.querySelector('.menu'),t=document.querySelector('nav.tabs');
+  if(m)m.addEventListener('click',function(){t.classList.toggle('open');});
+  document.querySelectorAll('.cmpw').forEach(function(w){
+    var o=w.querySelector('.over'),b=w.querySelector('.bar'),r=w.querySelector('.cmprange');
+    function set(v){o.style.clipPath='inset(0 0 0 '+v+'%)';b.style.left=v+'%';}
+    set(+r.value); r.addEventListener('input',function(){set(+r.value);});
+  });
+  var d=document.createElement('dialog'),di=document.createElement('img');d.appendChild(di);document.body.appendChild(d);
+  d.addEventListener('click',function(){d.close();});
+  document.querySelectorAll('figure img, .card img').forEach(function(i){
+    i.addEventListener('click',function(){di.src=i.src;di.alt=i.alt;d.showModal();});
+  });
+})();
+</script></body></html>

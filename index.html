@@ -1,79 +1,116 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Predicting orphaned oil and gas well sites from airborne lidar with machine learning in western Pennsylvania</title><style>
-body{margin:0;font:19px/1.6 Georgia,'Times New Roman',serif;color:#111;background:#fff}
-header,main,footer{max-width:46rem;margin:0 auto;padding:0 1.25rem}
-header{padding-top:4rem;padding-bottom:2rem} h1{font-size:2rem;line-height:1.25;font-weight:normal;margin:0 0 1rem}
-.by{margin:0;color:#444} nav{margin:2rem 0 0} nav ol{columns:2;margin:.5rem 0 0;padding-left:1.4rem;font-size:.95rem} nav a{color:#111}
-section{min-height:100vh;padding:4rem 0;border-top:1px solid #ccc} h2{font-size:1.5rem;font-weight:normal;margin:0 0 1rem;padding-bottom:.3rem;border-bottom:1px solid #111}
-h3{font-size:1.05rem;font-weight:normal;font-style:italic;margin:1.4rem 0 .3rem}
-p,li{margin:.6rem 0} figure{position:relative;left:50%;transform:translateX(-50%);width:min(64vw,1000px);margin:1.5rem 0;text-align:center} figure img{max-width:100%;max-height:59vh;height:auto}
-figcaption{max-width:46rem;margin-left:auto;margin-right:auto}
-figure.pair>div{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;align-items:center} figure.pair img{max-height:55vh;width:100%;object-fit:contain}
-section.wide{border-top:0} .side{position:relative;left:50%;transform:translateX(-50%);width:min(92vw,1250px);display:grid;grid-template-columns:5fr 6fr;gap:2.5rem;align-items:center;border-top:1px solid #ccc;padding-top:3rem}
-.side figure{left:0;transform:none;width:auto;margin:0} .side figure img{max-height:68vh} .side .st h2{margin-top:0}
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Finding Orphaned Oil and Gas Wells with Airborne Lidar</title><meta name="description" content="Predicting orphaned well sites beneath forest canopy in western Pennsylvania, from bare-earth lidar and machine learning"><style>
+:root{--ink:#16202b;--mute:#5b6672;--line:#dfe3e8;--bg:#f6f7f9;--acc:#1F5FA8;--acc2:#D97706;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--acc)}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top .in{max-width:76rem;margin:0 auto;padding:.55rem 1.25rem;display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap}
+.brand{font-weight:700;font-size:1rem;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand span{color:var(--acc)}
+nav.tabs{display:flex;gap:.15rem;flex-wrap:wrap;margin-left:auto}
+nav.tabs a{padding:.42rem .7rem;border-radius:7px;text-decoration:none;color:var(--mute);font-size:.92rem;font-weight:500}
+nav.tabs a:hover{background:var(--bg);color:var(--ink)}
+nav.tabs a.on{background:var(--acc);color:#fff}
+.menu{display:none;margin-left:auto;background:none;border:1px solid var(--line);border-radius:7px;padding:.35rem .7rem;font-size:.95rem}
+@media(max-width:980px){.menu{display:block} nav.tabs{display:none;width:100%} nav.tabs.open{display:flex}}
+.hero{position:relative;color:#fff;background:#0f1a26}
+.hero img{width:100%;height:min(62vh,560px);object-fit:cover;display:block;opacity:.72}
+.hero .txt{position:absolute;inset:auto 0 0 0;padding:2.5rem 1.25rem 2.2rem;background:linear-gradient(transparent,rgba(8,14,22,.88))}
+.hero .txt>div{max-width:76rem;margin:0 auto}
+.hero h1{font-size:clamp(1.8rem,3.6vw,3rem);line-height:1.15;margin:0 0 .6rem;max-width:52rem}
+.hero p{margin:0;max-width:50rem;font-size:1.08rem;color:#dfe7f0}
+.hero .by{margin-top:.9rem;font-size:.92rem;color:#b9c6d4}
+.hero .hc{font-size:.8rem;color:#9fb0c2;margin-top:.5rem}
+.phead{background:#fff;border-bottom:1px solid var(--line)}
+.phead>div{max-width:76rem;margin:0 auto;padding:2.6rem 1.25rem 2rem}
+.phead .k{color:var(--acc);font-weight:600;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
+.phead h1{margin:.2rem 0 .5rem;font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.2}
+.phead p{margin:0;color:var(--mute);max-width:52rem;font-size:1.08rem}
+main{max-width:76rem;margin:0 auto;padding:1rem 1.25rem 3rem}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:2rem 2.2rem;margin:1.6rem 0;scroll-margin-top:5rem}
+@media(max-width:700px){section{padding:1.3rem 1.1rem}}
+h2{margin:0 0 1rem;font-size:1.5rem;line-height:1.25}
+h2::before{content:"";display:block;width:2.4rem;height:4px;border-radius:2px;background:var(--acc);margin-bottom:.7rem}
+p.lead{color:var(--mute);margin-top:-.4rem}
+section>p,section>ul,.side>div>p,.side>div>ul{max-width:46rem}
+li{margin:.35rem 0}
+figure{margin:1.4rem 0;text-align:center}
+figure img{max-width:100%;height:auto;border-radius:8px;cursor:zoom-in;max-height:75vh}
+figure.mid img{max-width:min(100%,52rem)}
+figure.wide img{width:100%;max-width:64rem;max-height:none}
+figcaption,.cap{font-size:.88rem;color:var(--mute);text-align:left;margin:.55rem auto 0;max-width:52rem}
+.side{display:grid;grid-template-columns:5fr 6fr;gap:2.2rem;align-items:center}
+.side figure{margin:0}
 @media(max-width:900px){.side{grid-template-columns:1fr}}
-figcaption,.cap{font-size:.9rem;color:#333;text-align:left;margin-top:.5rem}
-table{border-collapse:collapse;width:100%;margin:1.2rem 0;font-size:.95rem} th{font-weight:normal;font-style:italic;border-top:1px solid #111;border-bottom:1px solid #111;padding:.4rem .6rem}
-td{padding:.35rem .6rem;text-align:center} td:first-child,th:first-child{text-align:left} tr.band td{font-style:italic;text-align:left;padding-top:.8rem} table tr:last-child td{border-bottom:1px solid #111}
-.cmp{position:relative;left:50%;transform:translateX(-50%);width:min(64vw,79vh,940px);margin:1.2rem 0 0;aspect-ratio:1192/883;overflow:hidden}
-.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-height:none} .cmp .over{clip-path:inset(0 0 0 0)}
-figure.wide{position:relative;left:50%;transform:translateX(-50%);width:min(94vw,90rem);margin:1.5rem 0} figure.wide img{max-height:none;width:100%;max-width:none} .cmp .bar{position:absolute;top:0;bottom:0;width:2px;background:#fff;left:0} .cmprange{width:min(64vw,79vh,940px);position:relative;left:50%;transform:translateX(-50%);margin:.6rem 0 0;display:block}
-#refs p{font-size:.85rem;margin:.4rem 0;padding-left:1.5rem;text-indent:-1.5rem} footer{padding-bottom:3rem;color:#444;font-size:.85rem}
-</style></head><body><header><h1>Predicting orphaned oil and gas well sites from airborne lidar with machine learning in western Pennsylvania</h1><p class="by">Colton Goodrich</p><p class="by">University of Houston, Cullen College of Engineering</p><p class="by">National Center for Airborne Laser Mapping (NCALM)</p><nav><b>Contents</b><ol><li><a href="#s2">The Problem</a></li><li><a href="#why-lidar">Why lidar?</a></li><li><a href="#s3">Study Area</a></li><li><a href="#s4">Pipeline Overview</a></li><li><a href="#s5">Step 1: terrain derivatives</a></li><li><a href="#s6">Why we drew our own labels</a></li><li><a href="#what-we-drew">What we drew by hand</a></li><li><a href="#s7">Measured pit morphology</a></li><li><a href="#s8">Preprocessing — the spatial block split</a></li><li><a href="#s9">Model building — the network</a></li><li><a href="#s10">Testing Tile</a></li><li><a href="#s11">Tile 616591 – Pits</a></li><li><a href="#s12">Tile 616591 – Pads</a></li><li><a href="#s13">What the numbers say</a></li><li><a href="#extra-checks">Extra checks: optical and radar</a></li><li><a href="#s14">Limits and next steps</a></li><li><a href="#conclusions">Conclusions</a></li><li><a href="#refs">References</a></li></ol></nav></header><main><section id="s2"><h2>The Problem</h2><p>First American oil wells drilled in PA in the mid-1800s</p>
-<p>350,000+ documented wells statewide</p>
-<p>No actual regulation</p>
-<p>77% of the worlds oil at one point</p>
-<p>Big boom with no repercussions</p><figure><img src="assets/s02_the_problem_1.png" alt="An oil field in western Pennsylvania in the 1800s." loading="lazy"><figcaption>Figure 1. An oil field in western Pennsylvania in the 1800s.</figcaption></figure></section><section id="why-lidar"><h2>Why lidar?</h2><p>Laser pulses find gaps in the leaves and reach the ground. Keeping only the ground returns gives a map of the bare earth beneath the trees. Roads, pads and collapse pits become visible; at 0.5 m resolution, features wider than about 1 m resolve.</p><div class="cmp" style="aspect-ratio:1192/883"><img src="assets/why_lidar_ground_rrim.png" alt="Red relief image map of the ground beneath the forest" loading="lazy"><img class="over" src="assets/why_lidar_forest_aerial.jpg" alt="Aerial photograph of the same forest" loading="lazy"><div class="bar"></div></div><input class="cmprange" type="range" min="0" max="100" value="0" aria-label="Reveal the lidar ground surface"><p class="cap">Figure 2. The same location as an aerial photograph (forest canopy) and as a lidar red relief image map (the ground beneath). Drag the slider or scroll to move between them.</p></section><section id="s3"><h2>Study Area</h2><p>Venango and McKean counties, western Pennsylvania, on the Appalachian Plateau: moderate to steep slopes, deeply incised stream valleys and heavy deciduous and mixed forest. The area has more than 150 years of coal, oil and gas extraction.</p><p>Lidar is from the USGS 3D Elevation Program, quality level 2, flown leaf-off from November 2019 to March 2020 with a Leica ALS80 at 1,400 to 2,400 m above ground, about 2.7 ground points per m&sup2;. The bare-earth elevation model is gridded at 0.5 m.</p><p>The training block is 4.5 &times; 4.5 km. Tile 616591 is 1.5 &times; 1.5 km and was not used in training.</p><figure class="pair"><div><img src="assets/s03_study_area_1.jpg" alt="Study Area" loading="lazy"><img src="assets/s03_study_area_2.png" alt="Study Area" loading="lazy"></div><figcaption>Figure 3. Left: the 4.5 km Venango County lidar tile (training block) with DEP well records. Right: the study counties in Pennsylvania.</figcaption></figure></section><section id="s4"><h2>Pipeline Overview</h2><figure><img src="assets/s04_pipeline_overview_1.png" alt="Processing pipeline, from lidar to candidate polygons." loading="lazy"><figcaption>Figure 4. Processing pipeline, from lidar to candidate polygons.</figcaption></figure></section><section id="s5"><h2>Step 1: terrain derivatives</h2><p>Eleven ways of looking at one hillside.</p><figure class="wide"><img src="assets/s05_step_1_terrain_derivatives_1.jpg" alt="Eleven views of one hillside. Blue borders mark the seven layers fed to the U-Net." loading="lazy"><figcaption>Figure 5. Eleven views of one hillside. Blue borders mark the seven layers fed to the U-Net.</figcaption></figure></section><section id="s6" class="wide"><div class="side"><div class="st"><h2>Why we drew our own labels</h2><p>DEP records and visible terrain do not line up</p>
-<p>Many DEP dots have no pit on the ground beneath them</p>
-<p>Many clear pits carry no DEP record at all</p>
-<p>So DEP locations cannot serve as the training labels</p>
-<p>One derivative is not enough either — LRM and TPI alone overlap natural depressions</p></div><figure><img src="assets/dep_records_rrim_training_block.png" alt="DEP well records plotted on a red relief image map (RRIM) from bare-earth lidar. Blue dots are records; the two yellow dashed rings mark records with no pit within 50 m." loading="lazy"><figcaption>Figure 6. DEP well records plotted on a red relief image map (RRIM) from bare-earth lidar. Blue dots are records; the two yellow dashed rings mark records with no pit within 50 m.</figcaption></figure></div></section><section id="what-we-drew" class="wide"><div class="side"><div class="st"><h2>What we drew by hand</h2><p>Every pit, pad, road and drainage line in the training block was outlined by hand on bare-earth lidar.</p></div><figure><img src="assets/label_overview_training_block.png" alt="Hand-drawn labels on the red relief image map" loading="lazy"><figcaption>Figure 7. Hand-drawn pits, pads, roads and drainage on the red relief image map, a 1.2 km window of the 4.5 km training block. The block holds 650 pads, 506 pit outlines, 206 km of road and 45 km of drainage.</figcaption></figure></div></section><section id="s7"><h2>Measured pit morphology</h2><p>A shallow bowl about half a meter deep and 15 m across.</p><figure><img src="assets/s07_measured_pit_morphology_1.png" alt="Measured pit morphology" loading="lazy"></figure><figure><img src="assets/s07_measured_pit_morphology_2.png" alt="Measured pit shape. The median pit is 0.54 m deep, 15.3 m across the rim and 5.8 m across the floor." loading="lazy"><figcaption>Figure 8. Measured pit shape. The median pit is 0.54 m deep, 15.3 m across the rim and 5.8 m across the floor.</figcaption></figure></section><section id="s8" class="wide"><div class="side"><div class="st"><h2>Preprocessing — the spatial block split</h2><p>The training block is cut into a 12x12 grid of 375 m squares. Whole blocks are assigned, never individual pits.</p>
-<ul>
-<li>Splitting by pit would put a training pit 30 m from a test pit.</li>
-<li>The model would see the same ground twice.</li>
-<li>Splitting by block makes that impossible.</li>
-</ul></div><figure><img src="assets/s08_preprocessing_the_spatial_bl_1.png" alt="The training block cut into 375 m squares. Each square is assigned whole to train, validation, test or unused." loading="lazy"><figcaption>Figure 9. The training block cut into 375 m squares. Each square is assigned whole to train, validation, test or unused.</figcaption></figure></div></section><section id="s9"><h2>Model building — the network</h2><p>A U-Net. Seven input channels in, one probability per class out.</p><figure><img src="assets/s09_model_building_the_network_1.png" alt="U-Net: seven terrain channels in, three classes out." loading="lazy"><figcaption>Figure 10. U-Net: seven terrain channels in, three classes out.</figcaption></figure></section><section id="s10"><h2>Testing Tile</h2><p>Everything so far was trained and cross-validated on the training block. Tile 616591, 1.5 km west, was never seen by any model.</p><figure><img src="assets/s10_testing_tile_1.png" alt="Tile 616591 relative to the training block." loading="lazy"><figcaption>Figure 11. Tile 616591 relative to the training block.</figcaption></figure></section><section id="s11"><h2>Tile 616591 – Pits</h2><p>62 pits drawn, never trained on  ·  recall 98% (61 of 62)  ·  94% at IoU 0.5  ·  precision 52%, possibly underestimated</p><div class="cmp" style="aspect-ratio:1/1"><img src="assets/slider_pit_prob.png" alt="Model pit probability" loading="lazy"><img class="over" src="assets/slider_pit_rrim.png" alt="Red relief image map" loading="lazy"><div class="bar"></div></div><input class="cmprange" type="range" min="0" max="100" value="0" aria-label="Reveal the model&#x27;s pit probability"><p class="cap">Figure 12. A 400 m window of Tile 616591: red relief image map and the model&rsquo;s pit probability (mean of the five fold models), with hand-drawn pits outlined in yellow on the relief map. Drag the slider or scroll to move between them.</p></section><section id="s12"><h2>Tile 616591 – Pads</h2><p>86 pads drawn, never trained on  ·  recall 88% (76 of 86)  ·  67% at IoU 0.5  ·  precision 54%, possibly underestimated</p><div class="cmp" style="aspect-ratio:1/1"><img src="assets/slider_pad_prob.png" alt="Model pad probability" loading="lazy"><img class="over" src="assets/slider_pad_rrim.png" alt="Red relief image map" loading="lazy"><div class="bar"></div></div><input class="cmprange" type="range" min="0" max="100" value="0" aria-label="Reveal the model&#x27;s pad probability"><p class="cap">Figure 13. A 400 m window of Tile 616591: red relief image map and the model&rsquo;s pad probability (mean of the five fold models), with hand-drawn pads outlined in yellow on the relief map. Drag the slider or scroll to move between them.</p></section><section id="s13"><h2>What the numbers say</h2><p>Every score is on ground the models did not train on</p><p><i>Recall</i> is the share of the features we drew that the model found. For example, 61 of 62 drawn pits found is 98%.</p><p><i>Precision</i> is the share of the features the model flagged that match something we drew. Flagged pits that match no drawing count against it, even if they are real.</p><table><tr><th></th><th>Recall</th><th>Recall at IoU 0.5</th><th>Precision</th><th>Flagged</th></tr><tr class="band"><td colspan="5">Training block, cross-validation</td></tr><tr><td>Pits (503)</td><td>93%</td><td>82%</td><td>63%</td><td>0.13%</td></tr><tr><td>Pads (650)</td><td>91%</td><td>77%</td><td>59%</td><td>10%</td></tr><tr><td>Roads (735 segments)</td><td>98%</td><td>—</td><td>—</td><td>5.0%</td></tr><tr class="band"><td colspan="5">Tile 616591, never trained on</td></tr><tr><td>Pits (62)</td><td>98%</td><td>94%</td><td>52%</td><td>0.14%</td></tr><tr><td>Pads (86)</td><td>88%</td><td>67%</td><td>54%</td><td>11%</td></tr></table><p class="cap">
-Precision may be underestimated in both areas, because some unlabelled predictions could be real features. Roads: 40 m segments, no precision. Flagged is the share of ground above the cutoff.</p></section><section id="extra-checks"><h2>Extra checks: optical and radar</h2><p>Two side checks, neither used in the model.</p><h3>Leaf-off optical imagery</h3><p>With the canopy bare, pads, roads and pits are often visible in an ordinary aerial image, as in this Google Earth view from April 2014 with our hand-drawn roads in red and pits in white.</p><figure><img src="assets/leaf_off_google_earth_study_area.jpg" alt="Google Earth leaf-off imagery with hand-drawn outlines" loading="lazy"><figcaption>Figure 14. Leaf-off imagery of the study area with hand-drawn roads (red) and pits (white). Imagery © Google Earth, 5 April 2014.</figcaption></figure><h3>NISAR radar</h3><p>We also checked the new NISAR L-band radar satellite over the training block (dates from June 2026). Averaged over hundreds of features, pits read about 0.2 dB brighter than matched control spots in summer, and pads about 0.13 dB darker in fall after leaf drop. These are small but hold under every control we tried. They are weak supporting evidence that the drawn features differ from their surroundings. NISAR cannot flag a single well, and some of the early signal turned out to be sunlit hillsides.</p><figure><img src="assets/nisar_polarizations_training_block.png" alt="NISAR HH, HV and composite" loading="lazy"><figcaption>Figure 15. NISAR L-band over the training block, summer 2026 mean, 5 m. (a) HH. (b) HV. (c) Composite of HH, HV and their difference. Track 162, bar 1 km.</figcaption></figure></section><section id="s14"><h2>Limits and next steps</h2><h3>What this does not say</h3>
-<ul>
-<li>Nothing here is a confirmed well — no field visit, no records check</li>
-<li>One annotator drew everything, so the ground truth carries one bias</li>
-<li>Precision may be underestimated in the training block and Tile 616591: some unlabelled detections could be real</li>
-<li>Two areas in one county is not evidence of regional generalization</li>
-</ul><h3>What would move it next</h3>
-<ul>
-<li>Further field checking – turns recall into a real rate</li>
-<li>Extend the method to other oil and gas fields</li>
-<li>Tie detections to methane emissions</li>
-<li>Test leaf-off optical imagery alongside lidar to characterize features</li></ul></section><section id="conclusions"><h2>Conclusions</h2><figure><img src="assets/conclusions_tile616591_window.jpg" alt="Tile 616591 window: aerial photo, relief map, pad and pit probability" loading="lazy"><figcaption>Figure 16. One 400 m window of Tile 616591, unseen in training. (a) Leaf-on aerial photograph (NAIP, June 2022, 0.6 m). (b) Red relief image map from bare-earth lidar. (c) Pad probability with hand-drawn pads (yellow dashed). (d) Pit probability with hand-drawn pits, shown from black to white at 0.5. Mean of the five fold models. Bar 100 m, north up.</figcaption></figure><ol><li>In cross-validation on the training block, the models found 93% of hand-drawn pits while flagging 0.13% of the ground, 91% of pads and 98% of road segments.</li><li>On Tile 616591, which no model saw in training, they found 98% of pits and 88% of pads.</li><li>Lidar terrain layers and U-Nets can identify potential well-site features beneath forest canopy. Pits needed the smallest search area.</li><li>These are candidates, not confirmed wells. The results rest on one lidar survey and one annotator, with no field check.</li><li>Next steps are to field-check candidates, test transfer to other oil and gas fields, and look for links to methane emissions.</li></ol></section><section id="refs"><h2>References</h2><p>ASPRS. (2019). LAS specification 1.4-R15. American Society for Photogrammetry and Remote Sensing.</p>
-<p>Bofinger, J., Kurz, S., &amp; Schmidt, S. (2006). Aerial survey and systematic evaluation of LiDAR data. In From Space to Place, BAR International Series 1568, 71-76.</p>
-<p>Chase, A. F., et al. (2012). Airborne LiDAR, archaeology, and the ancient Maya landscape at Caracol, Belize. Journal of Archaeological Science, 38(2), 387-398.</p>
-<p>De Reu, J., et al. (2013). Application of the topographic position index to heterogeneous landscapes. Geomorphology, 186, 39-49.</p>
-<p>Doneus, M. (2013). Openness as visualization technique for interpretative mapping of airborne LiDAR. Remote Sensing, 5(12), 6427-6442.</p>
-<p>Drohan, P. J., &amp; Brittingham, M. (2012). Topographic and soil constraints to shale-gas development in the northcentral Appalachians. Environmental Management, 49(5), 1061-1075.</p>
-<p>Grohmann, C. H., Smith, M. J., &amp; Riccomini, C. (2011). Multiscale analysis of topographic surface roughness in the Midland Valley, Scotland. IEEE Transactions on Geoscience and Remote Sensing, 49(4), 1200-1213.</p>
-<p>Hammack, R. W., et al. (2014). An evaluation of fracture growth, gas/fluid migration, and groundwater impacts. NETL Technical Report, DOE/NETL-2014/1660.</p>
-<p>Hesse, R. (2010). LiDAR-derived local relief models: A new tool for archaeological prospection. Archaeological Prospection, 17(2), 67-72.</p>
-<p>Jasiewicz, J., &amp; Stepinski, T. F. (2013). Geomorphons: a pattern recognition approach to classification and mapping of landforms. Geomorphology, 182, 147-156.</p>
-<p>Kang, M., et al. (2014). Direct measurements of methane emissions from abandoned oil and gas wells in Pennsylvania. PNAS, 111(51), 18173-18177.</p>
-<p>Pennsylvania DEP. (2023). Orphan and abandoned well plugging program. PA DEP Bureau of Oil and Gas Planning and Program Management.</p>
-<p>Ramachandran, N., et al. (2024). Deep learning for detecting and characterizing oil and gas well pads in satellite imagery. Nature Communications, 15(1), 7036.</p>
-<p>Riley, S. J., DeGloria, S. D., &amp; Elliot, R. (1999). A terrain ruggedness index. Intermountain Journal of Sciences, 5(1-4), 23-27.</p>
-<p>Trier, O. D., Cowley, D. C., &amp; Waldeland, A. U. (2019). Using deep neural networks on airborne laser scanning data. Archaeological Prospection, 26(2), 165-175.</p>
-<p>USGS. (2025). Lidar base specification (rev. A). U.S. Geological Survey.</p>
-<p>Weiss, A. D. (2001). Topographic position and landforms analysis. ESRI Users Conference, San Diego.</p>
-<p>White, B., et al. (2010). Ridge detection for transportation. Pattern Recognition, 43(5), 1270-1279.</p>
-<p>Yokoyama, R., Shirasawa, M., &amp; Pike, R. J. (2002). Visualizing topography by openness. Photogrammetric Engineering and Remote Sensing, 68(3), 257-265.</p></section></main><footer>Features shown are candidates, not confirmed wells.</footer><script>
+.pair .row{display:grid;gap:.9rem;align-items:center}
+.pair .row.n2{grid-template-columns:1fr 1fr}
+.pair .row img{width:100%;max-height:70vh;object-fit:contain;border-radius:8px;cursor:zoom-in}
+@media(max-width:800px){.pair .row.n2{grid-template-columns:1fr}}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.tri figure{margin:.5rem 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+@media(max-width:900px){.tri,.two{grid-template-columns:1fr}}
+.gal{display:grid;gap:1.1rem;margin:1.2rem 0}
+.gal.c3{grid-template-columns:repeat(3,1fr)} .gal.c2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:900px){.gal.c3,.gal.c2{grid-template-columns:1fr 1fr}} @media(max-width:560px){.gal.c3,.gal.c2{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:1/1;object-fit:cover;cursor:zoom-in;background:#eef0f3}
+.card .cb{padding:.8rem 1rem 1rem}
+.card h4{margin:0 0 .2rem;font-size:1.02rem}
+.card p{margin:.2rem 0;font-size:.9rem;color:var(--mute)}
+.card p.q{color:var(--acc);font-weight:600;font-style:italic}
+.simple{border-left:4px solid var(--acc2);background:#fdf6ec;border-radius:0 10px 10px 0;padding:.9rem 1.2rem;margin:1.3rem 0;max-width:52rem}
+.simple span{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#9a5300}
+.simple p{margin:.25rem 0 0}
+.note{border:1px solid #c9d8ea;background:#f1f6fc;border-radius:10px;padding:.8rem 1.1rem;margin:1.2rem 0;font-size:.95rem;max-width:52rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1rem;margin:1.2rem 0}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:1.1rem 1.2rem}
+.stat .num{font-size:2.3rem;font-weight:700;color:var(--acc);line-height:1.1}
+.stat .lab{font-size:.9rem;color:var(--mute);margin-top:.35rem}
+.small{font-size:.88rem;color:var(--mute)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:1rem}
+.tile{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:var(--ink);background:#fff;transition:transform .15s,box-shadow .15s}
+.tile:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(20,40,70,.12)}
+.tile img{width:100%;height:9.5rem;object-fit:cover}
+.tile b{padding:.75rem 1rem 0} .tile span{padding:.2rem 1rem 1rem;font-size:.9rem;color:var(--mute)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:1.2rem 0 .3rem;font-size:.94rem}
+th{text-align:left;background:var(--bg);border-bottom:2px solid var(--ink);padding:.55rem .7rem;font-weight:600}
+td{padding:.5rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr.band td{background:#eef3f9;font-weight:600;color:var(--acc)}
+.tcap{font-size:.88rem;color:var(--mute);margin:.3rem 0 1rem;max-width:52rem}
+details{border:1px solid var(--line);border-radius:10px;margin:1.2rem 0;background:#fbfcfd}
+summary{cursor:pointer;padding:.8rem 1.1rem;font-weight:600;color:var(--acc)}
+.dbody{padding:0 1.2rem 1rem}
+ol.steps li,ol.concl li{margin:.6rem 0;max-width:50rem}
+ol.refs li{margin:.5rem 0;font-size:.93rem;max-width:56rem}
+.cmpw{margin:1.2rem auto 0;max-width:46rem}
+.cmp{position:relative;overflow:hidden;border-radius:8px}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .bar{position:absolute;top:0;bottom:0;width:3px;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.5);left:50%}
+.cmprange{width:100%;margin:.6rem 0 0;accent-color:var(--acc)}
+.pn{display:flex;justify-content:space-between;gap:1rem;margin:2rem 0 0}
+.pn a{flex:1;border:1px solid var(--line);background:#fff;border-radius:12px;padding:1rem 1.2rem;text-decoration:none;color:var(--ink)}
+.pn a:hover{border-color:var(--acc)} .pn small{display:block;color:var(--mute)} .pn .nx{text-align:right}
+footer{border-top:1px solid var(--line);background:#fff}
+footer div{max-width:76rem;margin:0 auto;padding:1.5rem 1.25rem;font-size:.88rem;color:var(--mute)}
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog::backdrop{background:rgba(8,12,18,.88)}
+dialog img{max-width:96vw;max-height:94vh;display:block;border-radius:6px;cursor:zoom-out}
+</style></head><body><header class="top"><div class="in"><a class="brand" href="index.html">Orphaned Wells <span>&middot;</span> Lidar</a><button class="menu" aria-label="Menu">Menu</button><nav class="tabs"><a href="index.html" class="on">Home</a><a href="problem.html" class="">Problem</a><a href="data.html" class="">Data</a><a href="terrain.html" class="">Terrain</a><a href="labels.html" class="">Labels</a><a href="model.html" class="">Model</a><a href="results.html" class="">Results</a><a href="beyond.html" class="">Beyond Lidar</a><a href="scaling.html" class="">Scaling Up</a><a href="next.html" class="">Next Steps</a><a href="references.html" class="">References</a></nav></div></header><div class="hero"><img src="img/home_hero_roads_rrim.jpg" alt="Old access roads on a red relief image map"><div class="txt"><div><h1>Finding Orphaned Oil and Gas Wells with Airborne Lidar</h1><p>Predicting orphaned well sites beneath forest canopy in western Pennsylvania, from bare-earth lidar and machine learning</p><p class="by">Colton Goodrich &middot; University of Houston, Cullen College of Engineering &middot; National Center for Airborne Laser Mapping (NCALM)</p><p class="hc">Background: old access roads worn into the forest floor, a 300 m window of the training block. Red relief image map from bare-earth lidar.</p></div></div></div><main><section id="about"><h2>What this project does</h2><p>Pennsylvania drilled the first American oil wells in the 1800s, with no rule that anyone write down where. Thousands of those wells were later abandoned, and many now have no responsible owner and no usable location. They leak methane and brine, and they are hidden under a century of forest regrowth.</p><p>We used airborne lidar, which sees through the leaves to the ground, to look for the marks a drilling site leaves in the dirt: the collapse <b>pit</b> over the old wellbore, the flat <b>pad</b> cut for the rig, and the <b>access road</b> that led to it. We drew those features by hand on one 4.5 km block of Venango County, trained a U-Net (a neural network that labels every map cell) to find them, and tested it on ground it never saw.</p><div class="simple"><span>In simple terms</span><p>A computer learned what an old well site looks like in the shape of the ground, then found 93% of the pits we had drawn in cross-validation, and 61 of 62 pits on a tile it had never seen. Every detection is a candidate, not a confirmed well.</p></div></section><section id="numbers"><h2>Headline numbers</h2><div class="stats"><div class="stat"><div class="num">93%</div><div class="lab">of 503 hand-drawn pits found in the training block (cross-validation, 467 found)</div></div><div class="stat"><div class="num">0.13%</div><div class="lab">of the training block's ground flagged as pit, the area a person would need to check</div></div><div class="stat"><div class="num">98%</div><div class="lab">of 62 pits found on Tile 616591, which no model saw in training (61 found)</div></div><div class="stat"><div class="num">46</div><div class="lab">US oil and gas counties with lidar terrain layers built, ready for the same models</div></div></div><p><span class="small">Every percentage is against features we drew by hand, not field visits. Found means the model's outline overlaps the drawn one by at least 30% (intersection over union, IoU, of 0.30). Details on the <a href="results.html">Results</a> tab.</span></p></section><section id="explore"><h2>Explore the project</h2><div class="tiles"><a class="tile" href="problem.html"><img src="img/problem_oilfield_1800s.jpg" alt="" loading="lazy"><b>The Problem</b><span>Why there are wells nobody can find, and why lidar can help.</span></a><a class="tile" href="data.html"><img src="img/data_voids_after_returns_added.jpg" alt="" loading="lazy"><b>The Data</b><span>What the survey delivered, and the ground it threw away.</span></a><a class="tile" href="terrain.html"><img src="img/terrain_rrim.jpg" alt="" loading="lazy"><b>Terrain Layers</b><span>Eleven ways of looking at one hillside.</span></a><a class="tile" href="labels.html"><img src="img/labels_overview_training_block.jpg" alt="" loading="lazy"><b>Hand Labels</b><span>What we drew, and what a pit actually measures.</span></a><a class="tile" href="model.html"><img src="img/model_block_split.png" alt="" loading="lazy"><b>The Model</b><span>The spatial split, the U-Net and how it commits to an answer.</span></a><a class="tile" href="results.html"><img src="img/results_pit_panel_training_block.jpg" alt="" loading="lazy"><b>Results</b><span>Scores on held-out blocks and on two areas no model saw.</span></a><a class="tile" href="beyond.html"><img src="img/beyond_optical_vs_rrim.jpg" alt="" loading="lazy"><b>Beyond Lidar</b><span>Leaf-off photographs and the NISAR radar satellite.</span></a><a class="tile" href="scaling.html"><img src="img/scale_county_map_us.png" alt="" loading="lazy"><b>Scaling Up</b><span>Terrain layers for 46 oil and gas counties across the US.</span></a><a class="tile" href="next.html"><img src="img/results_613590_road_network.jpg" alt="" loading="lazy"><b>Next Steps</b><span>Limits, what did not work, and what would move it next.</span></a></div></section><section id="talk"><h2>The original talk</h2><p>This site expands a 10-minute class talk. The talk page is kept, unchanged, at <a href="talk/">talk/</a>.</p></section><div class="pn"><a class="nx" href="problem.html"><small>Next &rarr;</small>Problem</a></div></main><footer><div>Features shown are candidates, not confirmed wells. Lidar: USGS 3DEP. Well records: Pennsylvania DEP. The original class talk is at <a href="talk/">talk/</a>.</div></footer><script>
 (function(){
-  Array.prototype.forEach.call(document.querySelectorAll('.cmp'),function(c){
-    var r=c.nextElementSibling,o=c.querySelector('.over'),b=c.querySelector('.bar'),user=false;
-    function set(v){o.style.clipPath='inset(0 0 0 '+v+'%)';b.style.left=v+'%';r.value=v;}
-    set(0);
-    r.addEventListener('input',function(){user=true;set(+r.value);});
-    function onscroll(){
-      if(user)return; var q=c.getBoundingClientRect(),h=window.innerHeight;
-      var p=1-Math.min(1,Math.max(0,(q.top+q.height*0.3-h*0.15)/(h*0.55)));
-      set(Math.round(p*100)); }
-    window.addEventListener('scroll',onscroll,{passive:true}); onscroll();
+  var m=document.querySelector('.menu'),t=document.querySelector('nav.tabs');
+  if(m)m.addEventListener('click',function(){t.classList.toggle('open');});
+  document.querySelectorAll('.cmpw').forEach(function(w){
+    var o=w.querySelector('.over'),b=w.querySelector('.bar'),r=w.querySelector('.cmprange');
+    function set(v){o.style.clipPath='inset(0 0 0 '+v+'%)';b.style.left=v+'%';}
+    set(+r.value); r.addEventListener('input',function(){set(+r.value);});
+  });
+  var d=document.createElement('dialog'),di=document.createElement('img');d.appendChild(di);document.body.appendChild(d);
+  d.addEventListener('click',function(){d.close();});
+  document.querySelectorAll('figure img, .card img').forEach(function(i){
+    i.addEventListener('click',function(){di.src=i.src;di.alt=i.alt;d.showModal();});
   });
 })();
 </script></body></html>

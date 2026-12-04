@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Labels | Finding Orphaned Oil and Gas Wells with Airborne Lidar</title><meta name="description" content="Predicting orphaned well sites beneath forest canopy in western Pennsylvania, from bare-earth lidar and machine learning"><style>
+:root{--ink:#16202b;--mute:#5b6672;--line:#dfe3e8;--bg:#f6f7f9;--acc:#1F5FA8;--acc2:#D97706;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--acc)}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top .in{max-width:76rem;margin:0 auto;padding:.55rem 1.25rem;display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap}
+.brand{font-weight:700;font-size:1rem;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand span{color:var(--acc)}
+nav.tabs{display:flex;gap:.15rem;flex-wrap:wrap;margin-left:auto}
+nav.tabs a{padding:.42rem .7rem;border-radius:7px;text-decoration:none;color:var(--mute);font-size:.92rem;font-weight:500}
+nav.tabs a:hover{background:var(--bg);color:var(--ink)}
+nav.tabs a.on{background:var(--acc);color:#fff}
+.menu{display:none;margin-left:auto;background:none;border:1px solid var(--line);border-radius:7px;padding:.35rem .7rem;font-size:.95rem}
+@media(max-width:980px){.menu{display:block} nav.tabs{display:none;width:100%} nav.tabs.open{display:flex}}
+.hero{position:relative;color:#fff;background:#0f1a26}
+.hero img{width:100%;height:min(62vh,560px);object-fit:cover;display:block;opacity:.72}
+.hero .txt{position:absolute;inset:auto 0 0 0;padding:2.5rem 1.25rem 2.2rem;background:linear-gradient(transparent,rgba(8,14,22,.88))}
+.hero .txt>div{max-width:76rem;margin:0 auto}
+.hero h1{font-size:clamp(1.8rem,3.6vw,3rem);line-height:1.15;margin:0 0 .6rem;max-width:52rem}
+.hero p{margin:0;max-width:50rem;font-size:1.08rem;color:#dfe7f0}
+.hero .by{margin-top:.9rem;font-size:.92rem;color:#b9c6d4}
+.hero .hc{font-size:.8rem;color:#9fb0c2;margin-top:.5rem}
+.phead{background:#fff;border-bottom:1px solid var(--line)}
+.phead>div{max-width:76rem;margin:0 auto;padding:2.6rem 1.25rem 2rem}
+.phead .k{color:var(--acc);font-weight:600;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
+.phead h1{margin:.2rem 0 .5rem;font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.2}
+.phead p{margin:0;color:var(--mute);max-width:52rem;font-size:1.08rem}
+main{max-width:76rem;margin:0 auto;padding:1rem 1.25rem 3rem}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:2rem 2.2rem;margin:1.6rem 0;scroll-margin-top:5rem}
+@media(max-width:700px){section{padding:1.3rem 1.1rem}}
+h2{margin:0 0 1rem;font-size:1.5rem;line-height:1.25}
+h2::before{content:"";display:block;width:2.4rem;height:4px;border-radius:2px;background:var(--acc);margin-bottom:.7rem}
+p.lead{color:var(--mute);margin-top:-.4rem}
+section>p,section>ul,.side>div>p,.side>div>ul{max-width:46rem}
+li{margin:.35rem 0}
+figure{margin:1.4rem 0;text-align:center}
+figure img{max-width:100%;height:auto;border-radius:8px;cursor:zoom-in;max-height:75vh}
+figure.mid img{max-width:min(100%,52rem)}
+figure.wide img{width:100%;max-width:64rem;max-height:none}
+figcaption,.cap{font-size:.88rem;color:var(--mute);text-align:left;margin:.55rem auto 0;max-width:52rem}
+.side{display:grid;grid-template-columns:5fr 6fr;gap:2.2rem;align-items:center}
+.side figure{margin:0}
+@media(max-width:900px){.side{grid-template-columns:1fr}}
+.pair .row{display:grid;gap:.9rem;align-items:center}
+.pair .row.n2{grid-template-columns:1fr 1fr}
+.pair .row img{width:100%;max-height:70vh;object-fit:contain;border-radius:8px;cursor:zoom-in}
+@media(max-width:800px){.pair .row.n2{grid-template-columns:1fr}}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.tri figure{margin:.5rem 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+@media(max-width:900px){.tri,.two{grid-template-columns:1fr}}
+.gal{display:grid;gap:1.1rem;margin:1.2rem 0}
+.gal.c3{grid-template-columns:repeat(3,1fr)} .gal.c2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:900px){.gal.c3,.gal.c2{grid-template-columns:1fr 1fr}} @media(max-width:560px){.gal.c3,.gal.c2{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:1/1;object-fit:cover;cursor:zoom-in;background:#eef0f3}
+.card .cb{padding:.8rem 1rem 1rem}
+.card h4{margin:0 0 .2rem;font-size:1.02rem}
+.card p{margin:.2rem 0;font-size:.9rem;color:var(--mute)}
+.card p.q{color:var(--acc);font-weight:600;font-style:italic}
+.simple{border-left:4px solid var(--acc2);background:#fdf6ec;border-radius:0 10px 10px 0;padding:.9rem 1.2rem;margin:1.3rem 0;max-width:52rem}
+.simple span{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#9a5300}
+.simple p{margin:.25rem 0 0}
+.note{border:1px solid #c9d8ea;background:#f1f6fc;border-radius:10px;padding:.8rem 1.1rem;margin:1.2rem 0;font-size:.95rem;max-width:52rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1rem;margin:1.2rem 0}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:1.1rem 1.2rem}
+.stat .num{font-size:2.3rem;font-weight:700;color:var(--acc);line-height:1.1}
+.stat .lab{font-size:.9rem;color:var(--mute);margin-top:.35rem}
+.small{font-size:.88rem;color:var(--mute)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:1rem}
+.tile{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:var(--ink);background:#fff;transition:transform .15s,box-shadow .15s}
+.tile:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(20,40,70,.12)}
+.tile img{width:100%;height:9.5rem;object-fit:cover}
+.tile b{padding:.75rem 1rem 0} .tile span{padding:.2rem 1rem 1rem;font-size:.9rem;color:var(--mute)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:1.2rem 0 .3rem;font-size:.94rem}
+th{text-align:left;background:var(--bg);border-bottom:2px solid var(--ink);padding:.55rem .7rem;font-weight:600}
+td{padding:.5rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr.band td{background:#eef3f9;font-weight:600;color:var(--acc)}
+.tcap{font-size:.88rem;color:var(--mute);margin:.3rem 0 1rem;max-width:52rem}
+details{border:1px solid var(--line);border-radius:10px;margin:1.2rem 0;background:#fbfcfd}
+summary{cursor:pointer;padding:.8rem 1.1rem;font-weight:600;color:var(--acc)}
+.dbody{padding:0 1.2rem 1rem}
+ol.steps li,ol.concl li{margin:.6rem 0;max-width:50rem}
+ol.refs li{margin:.5rem 0;font-size:.93rem;max-width:56rem}
+.cmpw{margin:1.2rem auto 0;max-width:46rem}
+.cmp{position:relative;overflow:hidden;border-radius:8px}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .bar{position:absolute;top:0;bottom:0;width:3px;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.5);left:50%}
+.cmprange{width:100%;margin:.6rem 0 0;accent-color:var(--acc)}
+.pn{display:flex;justify-content:space-between;gap:1rem;margin:2rem 0 0}
+.pn a{flex:1;border:1px solid var(--line);background:#fff;border-radius:12px;padding:1rem 1.2rem;text-decoration:none;color:var(--ink)}
+.pn a:hover{border-color:var(--acc)} .pn small{display:block;color:var(--mute)} .pn .nx{text-align:right}
+footer{border-top:1px solid var(--line);background:#fff}
+footer div{max-width:76rem;margin:0 auto;padding:1.5rem 1.25rem;font-size:.88rem;color:var(--mute)}
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog::backdrop{background:rgba(8,12,18,.88)}
+dialog img{max-width:96vw;max-height:94vh;display:block;border-radius:6px;cursor:zoom-out}
+</style></head><body><header class="top"><div class="in"><a class="brand" href="index.html">Orphaned Wells <span>&middot;</span> Lidar</a><button class="menu" aria-label="Menu">Menu</button><nav class="tabs"><a href="index.html" class="">Home</a><a href="problem.html" class="">Problem</a><a href="data.html" class="">Data</a><a href="terrain.html" class="">Terrain</a><a href="labels.html" class="on">Labels</a><a href="model.html" class="">Model</a><a href="results.html" class="">Results</a><a href="beyond.html" class="">Beyond Lidar</a><a href="scaling.html" class="">Scaling Up</a><a href="next.html" class="">Next Steps</a><a href="references.html" class="">References</a></nav></div></header><div class="phead"><div><div class="k">04 &middot; Labels</div><h1>Labels</h1><p>Because the state records do not line up with the ground, every training label was drawn by hand on bare-earth lidar.</p></div></div><main><section id="how-small-these-features-are"><h2>How small these features are</h2><figure class="wide"><img src="img/labels_zoom_tile_to_pit.jpg" alt="The training block zoomed from the whole 4.5 km tile (left) to 1 km, 250 m and a single 50 m pit (right). The white box in each view is the next view." loading="lazy"><figcaption><b>Figure 1.</b> The training block zoomed from the whole 4.5 km tile (left) to 1 km, 250 m and a single 50 m pit (right). The white box in each view is the next view.</figcaption></figure><p>A pit is about 15 m across on a tile 4,500 m across. That is why nobody finds these by looking at the whole map.</p></section><section id="what-the-eye-has-to-find"><h2>What the eye has to find</h2><p>These are real features from the training block with nothing drawn on them.</p><div class="gal c3"><div class="card"><img src="img/labels_typical_pit.jpg" alt="A pit" loading="lazy"><div class="cb"><h4>A pit</h4><p>A teal floor inside a bright rim. About 15 m across the rim and half a metre deep: a dish, not a hole. This is the pit closest to the median size and depth. View 50 m across.</p></div></div><div class="card"><img src="img/labels_typical_pad.jpg" alt="A pad" loading="lazy"><div class="cb"><h4>A pad</h4><p>A flat, smooth patch cut into the hillside, about 40 m across: room for a rig, a tank and a truck. Harder to see than a pit, because a flat patch is not unusual on its own. View 90 m.</p></div></div><div class="card"><img src="img/labels_typical_roads.jpg" alt="Roads" loading="lazy"><div class="cb"><h4>Roads</h4><p>Narrow teal grooves with a bright edge, worn into the ground. Bold roads are easy; faint roads are most of the problem. View 300 m.</p></div></div></div><div class="side"><div><p>Put together, the three tell the story. The road comes in at the top and curves to the bottom right. The pad is the flat loop on its left. The pit is the bright ring just below the centre, at the lower edge of the pad.</p><div class="simple"><span>In simple terms</span><p>Roads lead to pads. Pads hold pits. A person finds well sites this way, and so do the models.</p></div></div><figure class=""><img src="img/next_well_site_all_three.jpg" alt="One well site, 150 m across: the median-area pad among the 229 pads that hold a pit and touch a road. Nothing is drawn on the map." loading="lazy"><figcaption><b>Figure 2.</b> One well site, 150 m across: the median-area pad among the 229 pads that hold a pit and touch a road. Nothing is drawn on the map.</figcaption></figure></div></section><section id="what-we-drew"><h2>What we drew</h2><figure class="mid"><img src="img/labels_overview_training_block.jpg" alt="Hand-drawn pits, pads, roads and drainage on the red relief image map, a 1.2 km window of the training block." loading="lazy"><figcaption><b>Figure 3.</b> Hand-drawn pits, pads, roads and drainage on the red relief image map, a 1.2 km window of the training block.</figcaption></figure><div class="tw"><table><thead><tr><th>Layer</th><th>Count in the training block</th><th>Size</th></tr></thead><tbody><tr><td>Pit rims (outer edge)</td><td>506 outlines</td><td>Median 183 m&sup2;; middle 80% between 121 and 267 m&sup2;</td></tr><tr><td>Pit floors (flat bottom)</td><td>503 floors</td><td>Median 26 m&sup2;; a floor is 15% of its rim's area, the rest is wall</td></tr><tr><td>Pads</td><td>650 pads, 1.15 km&sup2; in total</td><td>Median 1,645 m&sup2;; middle 80% between 1,029 and 2,614 m&sup2;</td></tr><tr><td>Roads</td><td>1,358 lines, 206.1 km</td><td>Median line 106 m; plus 61 lines, 7.0 km, drawn as not-road</td></tr><tr><td>Drainage</td><td>594 lines, 45.0 km</td><td>Cut into 1,791 segments, median 21 m</td></tr></tbody></table></div><p class="tcap"><b>Table 1.</b> Hand annotation in the training block. Medians and ranges are per feature.</p></section><section id="the-layers-mapped"><h2>The layers, mapped</h2><div class="gal c3"><div class="card"><img src="img/labels_pit_rims_map.jpg" alt="Pit rims" loading="lazy"><div class="cb"><h4>Pit rims</h4><p>506 outlines, 96,600 m&sup2; in total.</p></div></div><div class="card"><img src="img/labels_pit_floors_map.jpg" alt="Pit floors" loading="lazy"><div class="cb"><h4>Pit floors</h4><p>503 floors, 14,700 m&sup2;. Drawn separately because a floor is flat and a wall is sloped.</p></div></div><div class="card"><img src="img/labels_pads_map.jpg" alt="Pads" loading="lazy"><div class="cb"><h4>Pads</h4><p>650 pads. Average 1,771 m&sup2;.</p></div></div><div class="card"><img src="img/labels_roads_map.jpg" alt="Roads" loading="lazy"><div class="cb"><h4>Roads</h4><p>206.1 km of road inside the training block.</p></div></div><div class="card"><img src="img/labels_drainage_map.jpg" alt="Drainage" loading="lazy"><div class="cb"><h4>Drainage</h4><p>45.0 km. Not a target: drawn so the road model learns that a stream is not a road.</p></div></div></div></section><section id="measured-pit-shape"><h2>Measured pit shape</h2><p>Measured over the 503 pits with both a rim and a floor: 0.54 m deep at the median, 15.3 m across the rim, 5.8 m across the floor. Half a metre of depth spread over fifteen metres of width.</p><figure class="wide"><img src="img/labels_pit_cross_section.png" alt="Cross-section of the median pit, true scale, from the measured morphology." loading="lazy"><figcaption><b>Figure 4.</b> Cross-section of the median pit, true scale, from the measured morphology.</figcaption></figure><div class="side"><div><div class="simple"><span>In simple terms</span><p>A pit is a wide, shallow dish with a small flat bottom. That is why cell size and vertical accuracy matter so much, and why the model is taught rim and floor as two separate things.</p></div></div><figure class=""><img src="img/labels_median_pit_plan.png" alt="The median pit from above. Blue: outer rim. Orange: floor." loading="lazy"><figcaption><b>Figure 5.</b> The median pit from above. Blue: outer rim. Orange: floor.</figcaption></figure></div></section><section id="matching-rims-to-floors"><h2>Matching rims to floors</h2><div class="side"><div><p>Each pit was drawn twice, once as a floor and once as a rim, with nothing in the file linking the two. Code paired each floor with the rim it overlaps most.</p><p>Across all areas: 712 floors and 723 rims gave 586 pairs. The rest are pits where only one of the two was ever drawn. Six layers were drawn by hand; everything else, including pit walls and pairings, is derived by code and can be re-derived and checked.</p></div><figure class=""><img src="img/labels_drawn_vs_derived.png" alt="What a person drew (left) and what code derives from it (right)." loading="lazy"><figcaption><b>Figure 6.</b> What a person drew (left) and what code derives from it (right).</figcaption></figure></div></section><div class="pn"><a href="terrain.html"><small>&larr; Previous</small>Terrain</a><a class="nx" href="model.html"><small>Next &rarr;</small>Model</a></div></main><footer><div>Features shown are candidates, not confirmed wells. Lidar: USGS 3DEP. Well records: Pennsylvania DEP. The original class talk is at <a href="talk/">talk/</a>.</div></footer><script>
+(function(){
+  var m=document.querySelector('.menu'),t=document.querySelector('nav.tabs');
+  if(m)m.addEventListener('click',function(){t.classList.toggle('open');});
+  document.querySelectorAll('.cmpw').forEach(function(w){
+    var o=w.querySelector('.over'),b=w.querySelector('.bar'),r=w.querySelector('.cmprange');
+    function set(v){o.style.clipPath='inset(0 0 0 '+v+'%)';b.style.left=v+'%';}
+    set(+r.value); r.addEventListener('input',function(){set(+r.value);});
+  });
+  var d=document.createElement('dialog'),di=document.createElement('img');d.appendChild(di);document.body.appendChild(d);
+  d.addEventListener('click',function(){d.close();});
+  document.querySelectorAll('figure img, .card img').forEach(function(i){
+    i.addEventListener('click',function(){di.src=i.src;di.alt=i.alt;d.showModal();});
+  });
+})();
+</script></body></html>
